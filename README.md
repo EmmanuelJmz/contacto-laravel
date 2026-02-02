@@ -1,59 +1,150 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Mini aplicación de formulario de contacto – Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Descripción
 
-## About Laravel
+Este proyecto es una mini aplicación de formulario de contacto desarrollada con **Laravel**.
+Permite guardar los mensajes enviados por el usuario y mostrarlos en una página de registros.
+Los datos se almacenan en un archivo **JSON**, sin utilizar base de datos.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Enunciado del ejercicio
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Ejercicio 1: Lógica y Programación (Frontend y Backend)
 
-## Learning Laravel
+**Objetivo**
+Evaluar habilidades en HTML, Bootstrap, JavaScript y PHP mediante la creación de una aplicación funcional desarrollada en Laravel.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+**Tarea**
+Crear una mini aplicación de formulario de contacto que guarde los mensajes en el servidor y los muestre en otra página.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+## Requisitos
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Formulario
 
-### Premium Partners
+* Campos: **Nombre**, **Email** y **Mensaje**
+* Estilos con **Bootstrap**
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### Validación
 
-## Contributing
+* Validar con **JavaScript o jQuery** que los campos no estén vacíos
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### Envío asíncrono (AJAX)
 
-## Code of Conduct
+* El formulario debe enviarse sin recargar la página
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### Backend
 
-## Security Vulnerabilities
+* Recibir y almacenar los datos en un archivo llamado `mensajes.json`
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Visualización
 
-## License
+* Leer el archivo `mensajes.json` y mostrar los registros en una tabla HTML
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+## Tecnologías utilizadas
+
+* Laravel **12.49.0**
+* PHP **8.5.2**
+* Bootstrap **5.3**
+* jQuery **3.7**
+* Servidor local con **PHP Artisan**
+* Almacenamiento mediante archivo **JSON**
+
+---
+
+## Instalación y ejecución
+
+Clonar el repositorio:
+
+```bash
+git clone https://github.com/EmmanuelJmz/contacto-laravel.git
+```
+
+Entrar al directorio del proyecto:
+
+```bash
+cd contacto-laravel
+```
+
+Instalar dependencias:
+
+```bash
+composer install
+```
+
+Crear el archivo de entorno:
+
+```bash
+cp .env.example .env
+```
+
+Generar la clave de la aplicación:
+
+```bash
+php artisan key:generate
+```
+
+Configurar las sesiones para usar archivos (sin base de datos).
+En el archivo `.env`:
+
+```
+SESSION_DRIVER=file
+```
+
+Limpiar caché de configuración:
+
+```bash
+php artisan optimize:clear
+```
+
+Ejecutar el servidor:
+
+```bash
+php artisan serve
+```
+
+La aplicación estará disponible en:
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+## Rutas disponibles
+
+| Ruta               | Método | Descripción                          |
+| ------------------ | ------ | ------------------------------------ |
+| `/`                | GET    | Formulario de contacto               |
+| `/guardar-mensaje` | POST   | Guarda el mensaje en el archivo JSON |
+| `/registros`       | GET    | Muestra los mensajes guardados       |
+
+---
+
+## Funcionamiento
+
+1. El usuario llena el formulario con nombre, email y mensaje.
+2. Se valida con JavaScript que los campos no estén vacíos.
+3. El formulario se envía mediante AJAX sin recargar la página.
+4. El controlador guarda la información en `mensajes.json`.
+5. La vista de registros muestra los datos en una tabla HTML.
+
+---
+
+## Almacenamiento de datos
+
+Los mensajes se almacenan en el archivo:
+
+```
+storage/app/mensajes.json
+```
+
+---
+
+## Consideraciones
+
+* No se utiliza base de datos.
